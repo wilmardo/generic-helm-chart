@@ -183,6 +183,22 @@ extraContainers: []
 #       mountPath: /data
 #       readOnly: true
 
+# CronJobs, keyed by name (rendered as <fullname>-<name>). Containers are
+# templated with tpl and the persistence volume is available as "pvc".
+# nodeSelector and tolerations default to the top-level values.
+# cronJobs: {}
+cronJobs:
+  backup:
+    schedule: "0 4 * * *"
+    containers:
+      - name: backup
+        image: docker.io/rclone/rclone:1.71.2
+        args: ["copy", "/data", "remote:backups"]
+        volumeMounts:
+          - name: pvc
+            mountPath: /data
+            readOnly: true
+
 nodeSelector: {}
 
 tolerations: []
