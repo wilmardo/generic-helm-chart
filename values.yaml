@@ -173,6 +173,16 @@ volumeMounts: []
 #   mountPath: "/etc/foo"
 #   readOnly: true
 
+# Additional (sidecar) containers in the pod, templated with tpl.
+# The persistence volume is available as "pvc".
+extraContainers: []
+# - name: backup
+#   image: docker.io/rclone/rclone:1.71.2
+#   volumeMounts:
+#     - name: pvc
+#       mountPath: /data
+#       readOnly: true
+
 nodeSelector: {}
 
 tolerations: []
