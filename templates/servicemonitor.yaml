@@ -12,9 +12,6 @@ spec:
       port: {{ .Values.serviceMonitor.port }}
       scrapeTimeout: {{ .Values.serviceMonitor.timeout }}
       path: {{ .Values.serviceMonitor.path }}
-  namespaceSelector:
-    matchNames:
-      - backups
   jobLabel: {{ .Values.serviceMonitor.jobLabel }}
   selector:
     matchLabels:
