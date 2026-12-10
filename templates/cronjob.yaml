@@ -17,6 +17,7 @@ spec:
   jobTemplate:
     spec:
       backoffLimit: {{ $job.backoffLimit | default 2 }}
+      ttlSecondsAfterFinished: {{ $job.ttlSecondsAfterFinished | default "100" }}
       template:
         metadata:
           labels:
@@ -27,7 +28,6 @@ spec:
             app.kubernetes.io/component: cronjob
             app.kubernetes.io/cronjob: {{ $name }}
         spec:
-          ttlSecondsAfterFinished: {{ $job.ttlSecondsAfterFinished | default "100" }}
           restartPolicy: {{ $job.restartPolicy | default "OnFailure" }}
           {{- with $.Values.imagePullSecrets }}
           imagePullSecrets:
