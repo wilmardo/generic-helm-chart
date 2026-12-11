@@ -55,4 +55,18 @@ spec:
           tolerations:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- if $job.affinity }}
+          affinity:
+            {{- tpl $job.affinity $ | nindent 12 }}
+          {{- else if $.Values.persistence.enabled }}
+          # Follow the app pod: a ReadWriteOnce volume can only attach to
+          # the node it is already mounted on
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      {{- include "generic.selectorLabels" $ | nindent 22 }}
+                  topologyKey: kubernetes.io/hostname
+          {{- end }}
 {{- end }}

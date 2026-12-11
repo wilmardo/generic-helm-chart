@@ -186,6 +186,9 @@ extraContainers: []
 # CronJobs, keyed by name (rendered as <fullname>-<name>). Containers are
 # templated with tpl and the persistence volume is available as "pvc".
 # nodeSelector and tolerations default to the top-level values.
+# With persistence enabled the job pods get a required podAffinity to the app
+# pods so they can mount the ReadWriteOnce volume; override it per job with an
+# affinity string (templated with tpl, like the top-level affinity).
 cronJobs: {}
 # cronJobs:
 #   backup:
