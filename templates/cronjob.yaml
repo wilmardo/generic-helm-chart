@@ -36,8 +36,17 @@ spec:
           serviceAccountName: {{ include "generic.serviceAccountName" $ }}
           securityContext:
             {{- toYaml $.Values.podSecurityContext | nindent 12 }}
+          {{- /* Default every container to the app's securityContext */}}
+          {{- $containers := list }}
+          {{- range $job.containers }}
+          {{- $container := deepCopy . }}
+          {{- if not (hasKey $container "securityContext") }}
+          {{- $_ := set $container "securityContext" $.Values.securityContext }}
+          {{- end }}
+          {{- $containers = append $containers $container }}
+          {{- end }}
           containers:
-            {{- tpl (toYaml $job.containers) $ | nindent 12 }}
+            {{- tpl (toYaml $containers) $ | nindent 12 }}
           volumes:
             {{- with $job.volumes }}
             {{- toYaml . | nindent 12 }}
