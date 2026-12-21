@@ -31,7 +31,8 @@ Common labels
 {{- define "generic.labels" -}}
 helm.sh/chart: {{ include "generic.chart" . }}
 {{ include "generic.selectorLabels" . }}
-app.kubernetes.io/version: {{ .Values.image.tag | quote }}
+{{- /* Label values max 63 chars ending alphanumeric, image tags can be longer (e.g. sha256 commit hashes) */}}
+app.kubernetes.io/version: {{ .Values.image.tag | trunc 63 | regexReplaceAll "[-_.]+$" "" | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
